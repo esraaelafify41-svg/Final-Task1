@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>بحث JavaScript</title>
+
+<style>
+*{
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+margin:0;
+font-family:Tahoma,Arial,sans-serif;
+background:#f5f3ff;
+color:#282442;
+line-height:2;
+transition:0.4s;
+}
+
+header{
+background:linear-gradient(135deg,#17113d,#5636a5,#9b72e8);
+color:white;
+padding:40px 20px;
+text-align:center;
+}
+
+header h1{
+font-size:38px;
+}
+
+.student{
+background:white;
+color:#44317c;
+max-width:850px;
+margin:25px auto;
+padding:20px;
+border-radius:18px;
+box-shadow:0 5px 20px #0002;
+}
+
+nav{
+background:#211747;
+padding:12px;
+text-align:center;
+position:sticky;
+top:0;
+z-index:10;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:8px;
+display:inline-block;
+}
+
+nav a:hover{
+color:#d7baff;
+}
+
+.container{
+max-width:1050px;
+margin:auto;
+padding:20px;
+}
+
+section{
+background:white;
+padding:25px;
+margin:25px 0;
+border-radius:18px;
+box-shadow:0 5px 18px rgba(80,50,120,0.12);
+}
+
+h2{
+color:#6746ae;
+border-right:5px solid #a68ae9;
+padding-right:12px;
+}
+
+h3{
+color:#7655bb;
+}
+
+.photo{
+width:100%;
+height:320px;
+object-fit:cover;
+border-radius:16px;
+margin:15px 0;
+}
+
+.card{
+background:#f1edff;
+border-right:4px solid #8a67d3;
+padding:16px;
+border-radius:12px;
+margin:15px 0;
+}
+
+button{
+background:#6746ae;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:10px;
+font-size:16px;
+cursor:pointer;
+margin:8px;
+transition:0.3s;
+}
+
+button:hover{
+background:#211747;
+transform:translateY(-2px);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin:20px 0;
+}
+
+th,td{
+border:1px solid #d5c9f0;
+padding:12px;
+text-align:center;
+}
+
+th{
+background:#6746ae;
+color:white;
+}
+
+tr:nth-child(even){
+background:#f4f0ff;
+}
+
+#extra{
+display:none;
+background:#eee8ff;
+padding:18px;
+border-radius:12px;
+margin-top:15px;
+}
+
+#message{
+font-size:18px;
+font-weight:bold;
+color:#e4d7ff;
+margin:15px;
+}
+
+footer{
+background:#211747;
+color:white;
+text-align:center;
+padding:25px;
+margin-top:30px;
+}
+
+.cover{
+border:2px solid #c5aaff;
+padding:25px;
+border-radius:20px;
+}
+
+ul li{
+margin-bottom:8px;
+}
+
+.code{
+direction:ltr;
+text-align:left;
+background:#211747;
+color:#d8c8ff;
+padding:18px;
+border-radius:12px;
+overflow:auto;
+}
+
+@media(max-width:600px){
+
+header h1{
+font-size:27px;
+}
+
+section{
+padding:16px;
+}
+
+.photo{
+height:220px;
+}
+
+nav a{
+font-size:12px;
+margin:4px;
+}
+
+table{
+font-size:13px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="cover">
+
+<h1>JavaScript</h1>
+
+<h2 style="color:white;border:none">
+لغة البرمجة التي تجعل صفحات الويب تفاعلية
+</h2>
+
+<p>بحث عن البرمجة وتطوير مواقع الويب</p>
+
+</div>
+
+<div class="student">
+
+<h3>بيانات الطالب</h3>
+
+<p>
+<strong>الاسم:</strong>
+عمرو شريف بركات عبدالله أبو زيد
+</p>
+
+<p>
+<strong>الرقم الجامعي:</strong>
+2503530
+</p>
+
+<p>
+<strong>عنوان البحث:</strong>
+JavaScript وأهميتها في تصميم مواقع الويب
+</p>
+
+</div>
+
+<button onclick="welcome()">رسالة ترحيب 💜</button>
+
+<button onclick="changeBackground()">تغيير الخلفية 🎨</button>
+
+<p id="message"></p>
+
+</header>
+
+<nav>
+<a href="#intro">المقدمة</a>
+<a href="#definition">تعريف JavaScript</a>
+<a href="#importance">الأهمية</a>
+<a href="#uses">الاستخدامات</a>
+<a href="#features">المميزات</a>
+<a href="#examples">أمثلة</a>
+<a href="#conclusion">الخاتمة</a>
+</nav>
+
+<div class="container">
+
+<section id="intro">
+
+<h2>المقدمة</h2>
+
+<img class="photo"
+src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80"
+alt="البرمجة وتطوير مواقع الويب">
+
+<p>
+أصبحت البرمجة من أهم المجالات في العصر الحديث،
+حيث تعتمد عليها الكثير من التطبيقات والمواقع الإلكترونية
+والأنظمة الرقمية التي نستخدمها يوميًا.
+</p>
+
+<p>
+وتعد JavaScript من أشهر لغات البرمجة المستخدمة
+في تطوير مواقع الويب، فهي تساعد على جعل المواقع
+أكثر تفاعلية وحيوية، وتسمح بالتعامل مع المستخدم
+بطريقة سهلة وسريعة.
+</p>
+
+<p>
+في هذا البحث سنتعرف على لغة JavaScript،
+وأهميتها واستخداماتها ومميزاتها،
+وكيف يمكن استخدامها في تطوير صفحات الويب.
+</p>
+
+</section>
+
+<section id="definition">
+
+<h2>ما هي JavaScript؟</h2>
+
+<img class="photo"
+src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=80"
+alt="كتابة الأكواد البرمجية">
+
+<p>
+JavaScript هي لغة برمجة تستخدم بشكل أساسي
+لإضافة التفاعل والحركة إلى صفحات الويب.
+</p>
+
+<p>
+تساعد هذه اللغة على تنفيذ الأوامر عند قيام المستخدم
+بأفعال معينة، مثل الضغط على زر، أو إدخال البيانات،
+أو تحريك المؤشر داخل الصفحة.
+</p>
+
+<div class="card">
+تستخدم JavaScript مع HTML لبناء محتوى الصفحة،
+ومع CSS لتنسيق شكل الصفحة،
+وبذلك يمكن إنشاء مواقع إلكترونية متكاملة وتفاعلية.
+</div>
+
+</section>
+
+<section id="importance">
+
+<h2>أهمية JavaScript</h2>
+
+<img class="photo"
+src="https://images.unsplash.com/photo-1555060531-5b3b0f4b7f5a?auto=format&fit=crop&w=1200&q=80"
+alt="تطوير البرمجيات">
+
+<p>
+تتميز JavaScript بأهمية كبيرة في مجال تطوير الويب،
+حيث تساعد المطورين على إنشاء صفحات
+تفاعلية وسهلة الاستخدام.
+</p>
+
+<ul>
+<li>إضافة التفاعل إلى صفحات الإنترنت.</li>
+<li>تحسين تجربة المستخدم.</li>
+<li>التحكم في محتوى الصفحة وتحديثه.</li>
+<li>إنشاء تطبيقات ويب حديثة.</li>
+<li>التحقق من البيانات التي يدخلها المستخدم.</li>
+<li>إنشاء تأثيرات وحركات داخل المواقع.</li>
+</ul>
+
+</section>
+
+<section id="uses">
+
+<h2>استخدامات JavaScript</h2>
+
+<img class="photo"
+src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1200&q=80"
+alt="تطبيقات ومواقع إلكترونية">
+
+<h3>1- تصميم مواقع الويب</h3>
+
+<p>
+تستخدم JavaScript في إضافة وظائف إلى المواقع،
+مثل القوائم التفاعلية والأزرار والنوافذ المنبثقة.
+</p>
+
+<h3>2- تطبيقات الويب</h3>
+
+<p>
+يمكن استخدامها في إنشاء تطبيقات تعمل داخل المتصفح،
+مثل تطبيقات التواصل الاجتماعي
+والتطبيقات التعليمية.
+</p>
+
+<h3>3- الألعاب</h3>
+
+<p>
+يمكن استخدام JavaScript في تطوير ألعاب بسيطة
+تعمل على صفحات الويب.
+</p>
+
+<h3>4- التحقق من البيانات</h3>
+
+<p>
+تساعد في التأكد من صحة البيانات التي يدخلها المستخدم
+في النماذج الإلكترونية، مثل البريد الإلكتروني
+وكلمات المرور.
+</p>
+
+<h3>5- تطوير تطبيقات مختلفة</h3>
+
+<p>
+يمكن استخدام JavaScript مع تقنيات وأدوات أخرى
+لتطوير تطبيقات متنوعة.
+</p>
+
+</section>
+
+<section id="features">
+
+<h2>مميزات JavaScript</h2>
+
+<img class="photo"
+src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80"
+alt="تعلم البرمجة">
+
+<div class="card">
+<strong>سهولة التعلم:</strong>
+يمكن للمبتدئين تعلم أساسياتها تدريجيًا.
+</div>
+
+<div class="card">
+<strong>سرعة التنفيذ:</strong>
+تعمل داخل المتصفح وتساعد في تنفيذ كثير من الأوامر بسرعة.
+</div>
+
+<div class="card">
+<strong>التفاعل:</strong>
+تسمح بإنشاء أزرار وأحداث تفاعلية.
+</div>
+
+<div class="card">
+<strong>الانتشار:</strong>
+تستخدم في الكثير من المواقع والتطبيقات الحديثة.
+</div>
+
+<div class="card">
+<strong>التوافق:</strong>
+تعمل على معظم المتصفحات الحديثة.
+</div>
+
+</section>
+
+<section id="examples">
+
+<h2>أمثلة بسيطة على JavaScript</h2>
+
+<img class="photo"
+src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1200&q=80"
+alt="كتابة كود برمجي">
+
+<h3>مثال على رسالة ترحيب</h3>
+
+<p>
+يمكن استخدام JavaScript لإظهار رسالة
+عند الضغط على زر داخل الصفحة.
+</p>
+
+<div class="code">
+
+<pre>
+&lt;button onclick="sayHello()"&gt;
+اضغط هنا
+&lt;/button&gt;
+
+&lt;script&gt;
+
+function sayHello(){
+
+alert("أهلاً بك في الموقع");
+
+}
+
+&lt;/script&gt;
+</pre>
+
+</div>
+
+<h3>مثال على تغيير النص</h3>
+
+<div class="code">
+
+<pre>
+document.getElementById("demo").innerHTML =
+"أهلاً بك في عالم JavaScript";
+</pre>
+
+</div>
+
+<p>
+توضح هذه الأمثلة كيف يمكن استخدام JavaScript
+لتنفيذ الأوامر عند تفاعل المستخدم مع الصفحة.
+</p>
+
+<button onclick="showMore()">عرض معلومات إضافية</button>
+
+<div id="extra">
+
+<h3>مجالات تعلم JavaScript</h3>
+
+<ul>
+<li>المتغيرات Variables.</li>
+<li>الشروط If وElse.</li>
+<li>الحلقات Loops.</li>
+<li>الدوال Functions.</li>
+<li>الأحداث Events.</li>
+<li>التعامل مع عناصر HTML.</li>
+</ul>
+
+</div>
+
+</section>
+
+<section>
+
+<h2>الفرق بين HTML وCSS وJavaScript</h2>
+
+<table>
+
+<tr>
+<th>اللغة</th>
+<th>وظيفتها</th>
+</tr>
+
+<tr>
+<td>HTML</td>
+<td>إنشاء محتوى وهيكل الصفحة.</td>
+</tr>
+
+<tr>
+<td>CSS</td>
+<td>تنسيق الألوان والخطوط والتصميم.</td>
+</tr>
+
+<tr>
+<td>JavaScript</td>
+<td>إضافة التفاعل والحركة والوظائف.</td>
+</tr>
+
+</table>
+
+<p>
+تعمل هذه اللغات معًا لإنشاء صفحات ويب
+متكاملة من حيث المحتوى والتصميم والتفاعل.
+</p>
+
+</section>
+
+<section>
+
+<h2>كيفية تعلم JavaScript</h2>
+
+<img class="photo"
+src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80"
+alt="التعلم والعمل الجماعي">
+
+<p>
+يمكن تعلم JavaScript من خلال الدراسة والتدريب العملي،
+والبدء بأساسيات اللغة ثم تنفيذ مشروعات صغيرة.
+</p>
+
+<ul>
+<li>تعلم أساسيات HTML.</li>
+<li>تعلم CSS وتنسيق صفحات الويب.</li>
+<li>دراسة أساسيات JavaScript.</li>
+<li>التدريب على كتابة الأكواد.</li>
+<li>إنشاء مشروعات صغيرة.</li>
+<li>التطوير المستمر وممارسة البرمجة.</li>
+</ul>
+
+</section>
+
+<section id="conclusion">
+
+<h2>الخاتمة</h2>
+
+<img class="photo"
+src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80"
+alt="التكنولوجيا والبرمجة">
+
+<p>
+في نهاية البحث، نجد أن JavaScript
+من أهم لغات البرمجة المستخدمة في تطوير مواقع الويب،
+حيث تساعد على إضافة التفاعل والحركة
+وتحسين تجربة المستخدم.
+</p>
+
+<p>
+كما أنها تتميز بالانتشار وسهولة البدء في تعلمها،
+وتوفر العديد من الفرص في مجال تطوير البرمجيات.
+</p>
+
+<p>
+لذلك تعد JavaScript لغة مهمة لكل شخص
+يرغب في تعلم تصميم المواقع والبرمجة،
+ويمكن أن تكون بداية جيدة لدخول عالم التكنولوجيا.
+</p>
+
+</section>
+
+<section>
+
+<h2>المراجع</h2>
+
+<ul>
+<li>MDN Web Docs – JavaScript.</li>
+<li>W3Schools – JavaScript Tutorial.</li>
+<li>المصادر التعليمية الخاصة بتطوير مواقع الويب.</li>
+</ul>
+
+<p>
+<a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+target="_blank">
+المرجع الأول: MDN JavaScript
+</a>
+</p>
+
+<p>
+<a href="https://www.w3schools.com/js/"
+target="_blank">
+المرجع الثاني: W3Schools JavaScript
+</a>
+</p>
+
+</section>
+
+</div>
+
+<footer>
+
+<p>تم إعداد البحث باستخدام HTML وCSS وJavaScript</p>
+
+<p>Final Task 💜</p>
+
+<p>شكراً لحسن القراءة</p>
+
+</footer>
+
+<script>
+
+function welcome(){
+
+document.getElementById("message").innerHTML =
+"أهلاً وسهلاً بك في بحث JavaScript 💜 نتمنى لك قراءة ممتعة!";
+
+}
+
+function changeBackground(){
+
+if(document.body.style.backgroundColor === "rgb(232, 222, 255)"){
+
+document.body.style.backgroundColor = "#f5f3ff";
+
+}else{
+
+document.body.style.backgroundColor = "#e8deff";
+
+}
+
+}
+
+function showMore(){
+
+let box = document.getElementById("extra");
+
+if(box.style.display === "block"){
+
+box.style.display = "none";
+
+}else{
+
+box.style.display = "block";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
